@@ -147,7 +147,7 @@ class _ZappingScreenState extends State<ZappingScreen> {
                         controller: _video, controls: NoVideoControls, fit: BoxFit.contain),
                   )
                 else if (isCurrent && _opening)
-                  const Center(
+                  Center(
                     child: SizedBox(
                       width: 44,
                       height: 44,
@@ -184,7 +184,7 @@ class _ZappingScreenState extends State<ZappingScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      if (isCurrent) const LiveBadge(),
+                      if (isCurrent) LiveBadge(),
                       const SizedBox(height: 10),
                       Text(c.name,
                           maxLines: 2,
