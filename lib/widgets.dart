@@ -19,7 +19,58 @@ double uiScale(BuildContext c) {
 double sidePad(BuildContext c) =>
     (MediaQuery.of(c).size.width * 0.03).clamp(20.0, 64.0).toDouble();
 
-/// Immagine pura: nessun doppio strato, nessun cacheWidth che sgrana.
+/// Badge "DIRETTA" (o "LIVE") con puntino pulsante.
+class LiveBadge extends StatefulWidget {
+  const LiveBadge({super.key});
+
+  @override
+  State<LiveBadge> createState() => _LiveBadgeState();
+}
+
+class _LiveBadgeState extends State<LiveBadge> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1400),
+  )..repeat(reverse: true);
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: AppColors.daznYellow,
+        borderRadius: BorderRadius.circular(4),
+      ),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        AnimatedBuilder(
+          animation: _c,
+          builder: (_, __) => Container(
+            width: 6,
+            height: 6,
+            decoration: BoxDecoration(
+              color: Colors.black.withAlpha((160 + (95 * _c.value)).toInt()),
+              shape: BoxShape.circle,
+            ),
+          ),
+        ),
+        const SizedBox(width: 5),
+        const Text('LIVE',
+            style: TextStyle(
+                fontSize: 10.5,
+                fontWeight: FontWeight.w900,
+                letterSpacing: 0.6,
+                color: Colors.black)),
+      ]),
+    );
+  }
+}
+
 class Art extends StatelessWidget {
   final String? url;
   final String title;
@@ -119,9 +170,6 @@ class _FocusTileState extends State<FocusTile> {
   }
 }
 
-// ═══════════════════════════════════════════════════════════════════════
-// DAZN — Card 16:9 con badge "LIVE" giallo
-// ═══════════════════════════════════════════════════════════════════════
 class DaznLiveCard extends StatelessWidget {
   final Item item;
   final bool fav;
@@ -144,17 +192,16 @@ class DaznLiveCard extends StatelessWidget {
                 aspectRatio: 16 / 9,
                 child: Stack(fit: StackFit.expand, children: [
                   Art(url: item.image, title: item.name, contain: true),
-                  const DecoratedBox(
+                  DecoratedBox(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [Color(0x00000000), Color(0x88000000)],
-                        stops: [0.6, 1],
+                        colors: const [Color(0x00000000), Color(0x88000000)],
+                        stops: const [0.6, 1],
                       ),
                     ),
                   ),
-                  // Badge "LIVE" giallo DAZN
                   Positioned(
                     left: 10,
                     top: 10,
@@ -193,9 +240,6 @@ class DaznLiveCard extends StatelessWidget {
   }
 }
 
-// ═══════════════════════════════════════════════════════════════════════
-// NETFLIX — Film: poster verticale 2:3 | Serie: locandina orizzontale 16:9
-// ═══════════════════════════════════════════════════════════════════════
 class NetflixPosterCard extends StatelessWidget {
   final Item item;
   final VoidCallback onTap;
@@ -207,8 +251,6 @@ class NetflixPosterCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = progress;
     final isSeries = item.kind == Kind.series;
-
-    // NETFLIX: film = 2:3 (poster verticale), serie = 16:9 (locandina orizzontale)
     final ratio = isSeries ? 16 / 9 : 2 / 3;
     final cardWidth = isSeries ? 260.0 * uiScale(context) : 140.0 * uiScale(context);
 
@@ -230,7 +272,6 @@ class NetflixPosterCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(4),
                   child: Art(url: item.image, title: item.name),
                 ),
-                // Barra di progresso "Continua a guardare"
                 if (p != null && p > 0.01)
                   Positioned(
                     left: 0,
@@ -245,7 +286,6 @@ class NetflixPosterCard extends StatelessWidget {
                   ),
               ]),
             ),
-            // Titolo sotto la locandina (stile Netflix)
             const SizedBox(height: 6),
             Text(item.name,
                 maxLines: 1,
@@ -259,9 +299,6 @@ class NetflixPosterCard extends StatelessWidget {
   }
 }
 
-// ═══════════════════════════════════════════════════════════════════════
-// RAIL — Riga orizzontale con titolo (stile DAZN/Netflix)
-// ═══════════════════════════════════════════════════════════════════════
 class Rail extends StatelessWidget {
   final String title;
   final double height;
@@ -318,9 +355,6 @@ class Rail extends StatelessWidget {
   }
 }
 
-// ═══════════════════════════════════════════════════════════════════════
-// MatchCard — scheda partita in stile DAZN
-// ═══════════════════════════════════════════════════════════════════════
 class _TeamBadge extends StatelessWidget {
   final String name;
   final String? url;
@@ -407,9 +441,6 @@ class MatchCard extends StatelessWidget {
   }
 }
 
-// ═══════════════════════════════════════════════════════════════════════
-// Chip e tab (categorie e giorni)
-// ═══════════════════════════════════════════════════════════════════════
 class DayTabs extends StatelessWidget {
   final List<String> labels;
   final int selected;
@@ -490,9 +521,6 @@ class GenreChips extends StatelessWidget {
   }
 }
 
-// ═══════════════════════════════════════════════════════════════════════
-// VodPoster — locandina per il carosello hero (film/serie)
-// ═══════════════════════════════════════════════════════════════════════
 class VodPoster extends StatelessWidget {
   final Item item;
   const VodPoster({super.key, required this.item});
@@ -522,9 +550,6 @@ class VodPoster extends StatelessWidget {
   }
 }
 
-// ═══════════════════════════════════════════════════════════════════════
-// EventPoster + FeaturedBanner (fallback) — mantenuti identici
-// ═══════════════════════════════════════════════════════════════════════
 class _BigBadge extends StatelessWidget {
   final String name;
   final String? url;
@@ -685,7 +710,7 @@ class FeaturedBanner extends StatelessWidget {
               icon: const Icon(Icons.play_arrow_rounded),
               label: Text(playLabel),
               style: FilledButton.styleFrom(
-                backgroundColor: Palette.primary,
+                backgroundColor: AppColors.daznYellow,
                 foregroundColor: Colors.black,
                 padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
               ),
