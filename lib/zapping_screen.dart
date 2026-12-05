@@ -10,9 +10,6 @@ import 'models.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
-/// Zapping verticale: una sola connessione video attiva alla volta,
-/// nessun pre-caricamento dei canali vicini, debounce sullo scroll.
-/// Su Firestick (Device.isTv): cambio canale ISTANTANEO, niente animazione.
 class ZappingScreen extends StatefulWidget {
   final AppState state;
   final int initialIndex;
@@ -79,7 +76,6 @@ class _ZappingScreenState extends State<ZappingScreen> {
     }
   }
 
-  /// Cambio pagina: istantaneo su TV, animato su touch.
   void _goTo(int i) {
     if (i < 0 || i >= _channels.length) return;
     if (Device.isTv) {
@@ -123,7 +119,6 @@ class _ZappingScreenState extends State<ZappingScreen> {
           PageView.builder(
             controller: _page,
             scrollDirection: Axis.vertical,
-            // Su TV: nessuno scroll (solo D-pad). Su touch: scroll normale.
             physics: Device.isTv ? const NeverScrollableScrollPhysics() : null,
             itemCount: chs.length,
             onPageChanged: (i) {
@@ -141,7 +136,6 @@ class _ZappingScreenState extends State<ZappingScreen> {
                       fit: BoxFit.cover,
                       color: Colors.black54,
                       colorBlendMode: BlendMode.darken,
-                      cacheWidth: 1280,
                       errorBuilder: (_, __, ___) => const SizedBox.shrink(),
                     ),
                   ),
@@ -158,7 +152,7 @@ class _ZappingScreenState extends State<ZappingScreen> {
                       width: 44,
                       height: 44,
                       child: CircularProgressIndicator(
-                          strokeWidth: 3, color: AppColors.accent),
+                          strokeWidth: 3, color: AppColors.daznYellow),
                     ),
                   ),
                 if (!isCurrent)
@@ -242,7 +236,7 @@ class _ZappingScreenState extends State<ZappingScreen> {
                     widget.state.isFav(cur)
                         ? Icons.favorite_rounded
                         : Icons.favorite_border_rounded,
-                    color: widget.state.isFav(cur) ? AppColors.accent : Colors.white,
+                    color: widget.state.isFav(cur) ? AppColors.daznYellow : Colors.white,
                   ),
                   style: IconButton.styleFrom(backgroundColor: const Color(0x88000000)),
                 ),
@@ -279,8 +273,8 @@ class _EpgBlock extends StatelessWidget {
             style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w800,
-                letterSpacing: 1,
-                color: AppColors.accent)),
+                letterSpacing: 1.0,
+                color: AppColors.daznYellow)),
         const SizedBox(width: 8),
         Flexible(
           child: Text(p.title,
@@ -298,7 +292,7 @@ class _EpgBlock extends StatelessWidget {
             value: p.progress,
             minHeight: 3,
             backgroundColor: Colors.white24,
-            color: AppColors.accent,
+            color: AppColors.daznYellow,
           ),
         ),
       ),
@@ -332,7 +326,7 @@ class _ChannelMiniList extends StatelessWidget {
               margin: const EdgeInsets.symmetric(vertical: 3),
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               decoration: BoxDecoration(
-                color: i == index ? AppColors.accent : const Color(0x66000000),
+                color: i == index ? AppColors.daznYellow : const Color(0x66000000),
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Text(
@@ -340,7 +334,7 @@ class _ChannelMiniList extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
-                  color: i == index ? Colors.white : Colors.white70,
+                  color: i == index ? Colors.black : Colors.white70,
                 ),
               ),
             ),
