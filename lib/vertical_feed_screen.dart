@@ -69,8 +69,6 @@ class _VerticalFeedScreenState extends State<VerticalFeedScreen> {
     }
   }
 
-  /// Barra indicatori LIMITATA a 15 tacche attorno all'indice corrente.
-  /// Prima creava un widget per ogni item (5000 serie = blocco totale).
   Widget _indicators(int total, int current) {
     const maxVisible = 15;
     final start = (current - maxVisible ~/ 2).clamp(0, (total - maxVisible).clamp(0, total));
@@ -98,7 +96,7 @@ class _VerticalFeedScreenState extends State<VerticalFeedScreen> {
       return Scaffold(
         backgroundColor: Colors.black,
         appBar: AppBar(backgroundColor: Colors.transparent),
-        child: const Center(child: Text('Nessun contenuto in lista.')),
+        body: const Center(child: Text('Nessun contenuto in lista.')),
       );
     }
     final isTv = Device.isTv;
@@ -145,7 +143,7 @@ class _VerticalFeedScreenState extends State<VerticalFeedScreen> {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(
-                color: AppColors.accent,
+                color: AppColors.netflixRed,
                 borderRadius: BorderRadius.circular(4),
               ),
               child: Text(
@@ -193,7 +191,7 @@ class _VerticalFeedScreenState extends State<VerticalFeedScreen> {
                     icon: const Icon(Icons.play_arrow_rounded),
                     label: Text(it.kind == Kind.series ? 'Guarda serie' : 'Guarda film'),
                     style: FilledButton.styleFrom(
-                      backgroundColor: AppColors.accent,
+                      backgroundColor: AppColors.netflixRed,
                       foregroundColor: Colors.white,
                       padding:
                           const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
@@ -242,7 +240,7 @@ class _VerticalFeedScreenState extends State<VerticalFeedScreen> {
                             ? Icons.bookmark_rounded
                             : Icons.bookmark_border_rounded,
                         color: widget.state.isFav(it)
-                            ? AppColors.accent
+                            ? AppColors.netflixRed
                             : Colors.white,
                       ),
                       style: IconButton.styleFrom(
@@ -261,8 +259,6 @@ class _VerticalFeedScreenState extends State<VerticalFeedScreen> {
       },
     );
 
-    // Solo su TV avvolgo nel Focus (Android non ne ha bisogno e il Focus
-    // intercettava i tocchi, bloccando di fatto il PageView).
     if (isTv) {
       return Scaffold(
         backgroundColor: Colors.black,
